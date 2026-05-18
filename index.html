@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PANORA ROOF GARDEN</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at top,#6a00ff22,transparent 40%),
+radial-gradient(circle at bottom,#b026ff22,transparent 40%);
+z-index:-1;
+animation:bgmove 8s infinite alternate;
+}
+
+@keyframes bgmove{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* HERO */
+
+.hero{
+height:70vh;
+background:
+linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,.95)),
+url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:70px;
+letter-spacing:8px;
+color:#b026ff;
+text-shadow:0 0 30px #b026ff;
+animation:glow 2s infinite alternate;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+color:#ddd;
+max-width:700px;
+line-height:1.6;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #b026ff;}
+to{text-shadow:0 0 35px #b026ff;}
+}
+
+/* LOGIN */
+
+#loginScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:rgba(0,0,0,.97);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+backdrop-filter:blur(15px);
+}
+
+.login-box{
+width:90%;
+max-width:400px;
+background:#111;
+padding:35px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(176,38,255,.25);
+text-align:center;
+}
+
+.login-box h2{
+font-size:35px;
+color:#b026ff;
+margin-bottom:15px;
+}
+
+.login-box p{
+color:#aaa;
+margin-bottom:25px;
+}
+
+.login-box input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:12px;
+background:#1a1a1a;
+color:white;
+font-size:16px;
+margin-bottom:15px;
+}
+
+.login-box button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#b026ff;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+.login-box button:hover{
+transform:scale(1.03);
+background:#921fe0;
+}
+
+/* PANEL */
+
+.panel{
+width:90%;
+max-width:550px;
+margin:auto;
+margin-top:-60px;
+background:rgba(17,17,17,.9);
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 35px rgba(176,38,255,.18);
+display:none;
+}
+
+.panel h2{
+margin-bottom:20px;
+color:#b026ff;
+font-size:28px;
+}
+
+.panel input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+background:#1a1a1a;
+color:white;
+font-size:15px;
+}
+
+.panel input[type=file]{
+padding:12px;
+}
+
+.panel button{
+width:100%;
+padding:15px;
+background:#b026ff;
+border:none;
+border-radius:12px;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+.panel button:hover{
+background:#921fe0;
+transform:scale(1.02);
+}
+
+/* MENU */
+
+.menu-title{
+text-align:center;
+font-size:40px;
+margin:60px 0 30px;
+color:#b026ff;
+letter-spacing:4px;
+}
+
+.menu{
+width:92%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding-bottom:60px;
+}
+
+.card{
+background:rgba(17,17,17,.95);
+border-radius:25px;
+overflow:hidden;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(176,38,255,.12);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 45px rgba(176,38,255,.28);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card-content h3{
+font-size:24px;
+margin-bottom:12px;
+}
+
+.price{
+font-size:18px;
+color:#b026ff;
+margin-bottom:15px;
+}
+
+.delete-btn{
+width:100%;
+padding:12px;
+background:red;
+border:none;
+border-radius:10px;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+padding:30px;
+color:#777;
+border-top:1px solid #222;
+background:#080808;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.hero h1{
+font-size:48px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+.menu-title{
+font-size:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+
+<div class="login-box">
+
+<h2>PANORA</h2>
+
+<p>Luxury Rooftop Admin Access 💜</p>
+
+<input type="password" id="passwordInput" placeholder="Enter Password">
+
+<button onclick="login()">ENTER</button>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>PANORA</h1>
+
+<p>
+روف گاردن لاکچری پانورا — تجربه‌ای متفاوت از شب، موسیقی، نور و آرامش 💜
+</p>
+
+</section>
+
+<!-- PANEL -->
+
+<div class="panel" id="adminPanel">
+
+<h2>پنل مدیریت</h2>
+
+<input type="text" id="foodName" placeholder="اسم غذا">
+
+<input type="text" id="foodPrice" placeholder="قیمت">
+
+<input type="file" id="foodImage" accept="image/*">
+
+<button onclick="addFood()">اضافه کردن به منو</button>
+
+</div>
+
+<!-- MENU -->
+
+<h2 class="menu-title">PANORA MENU</h2>
+
+<div class="menu" id="menu"></div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+PANORA ROOF GARDEN 💜
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+const PASSWORD = "soheilpanora1386";
+
+/* STORAGE */
+
+let foods = JSON.parse(localStorage.getItem("panoraFoods")) || [];
+
+/* LOGIN */
+
+function login(){
+
+const pass = document.getElementById("passwordInput").value;
+
+if(pass === PASSWORD){
+
+document.getElementById("loginScreen").style.display = "none";
+
+document.getElementById("adminPanel").style.display = "block";
+
+}else{
+
+alert("Wrong Password ❌");
+
+}
+
+}
+
+/* RENDER MENU */
+
+function renderMenu(){
+
+const menu = document.getElementById("menu");
+
+menu.innerHTML = "";
+
+foods.forEach((food,index)=>{
+
+menu.innerHTML += `
+
+<div class="card">
+
+<img src="${food.image}">
+
+<div class="card-content">
+
+<h3>${food.name}</h3>
+
+<p class="price">${food.price}</p>
+
+<button class="delete-btn" onclick="deleteFood(${index})">
+حذف آیتم
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+localStorage.setItem("panoraFoods",JSON.stringify(foods));
+
+}
+
+/* ADD FOOD */
+
+function addFood(){
+
+const name = document.getElementById("foodName").value;
+
+const price = document.getElementById("foodPrice").value;
+
+const imageInput = document.getElementById("foodImage");
+
+const file = imageInput.files[0];
+
+if(!name || !price || !file){
+
+alert("همه بخش‌ها را کامل کن");
+
+return;
+
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+foods.push({
+
+name:name,
+
+price:price,
+
+image:e.target.result
+
+});
+
+renderMenu();
+
+document.getElementById("foodName").value = "";
+
+document.getElementById("foodPrice").value = "";
+
+document.getElementById("foodImage").value = "";
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+/* DELETE */
+
+function deleteFood(index){
+
+foods.splice(index,1);
+
+renderMenu();
+
+}
+
+renderMenu();
+
+</script>
+
+</body>
+</html>
